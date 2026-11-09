@@ -1,0 +1,31 @@
+# .outcomeops.yaml - OutcomeOps AI Assist repository configuration
+#
+# eng-consumer is a CONSUMER repo in the Engineering workspace. It exercises
+# BOTH cross-workspace resolution paths (ADR-056):
+#   * the GRANT path  -- imports shared_lib.math_utils from shared-lib, which
+#     lives in the Cross-Repo workspace that granted Engineering access.
+#   * the GLOBAL path -- imports global_lib.crypto from global-lib, which lives
+#     in an is_global workspace readable by everyone.
+
+version: "1.0"
+
+code_generation:
+  backend: "python"
+  source_roots: ["app"]
+
+project_context: |
+  eng-consumer is a tiny Python app in the Engineering workspace used to exercise
+  OutcomeOps cross-workspace symbol resolution (ADR-056). app/service.py imports
+  shared_lib.math_utils (grant path, producer in Cross-Repo) and global_lib.crypto
+  (global path, producer in Global Shared Libraries) and calls add and encrypt
+  across the workspace boundary.
+
+testing:
+  framework: "pytest"
+  test_directory: "tests"
+  min_coverage: 0
+
+ingestion:
+  symbol_graph:
+    enabled: true
+    languages: ["python"]
